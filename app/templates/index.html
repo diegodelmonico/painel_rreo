@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% set pagina_ativa = "inicio" %}
+
+{% block title %}Painel Finanças Municipais{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+<section class="home-hero">
+    <div class="home-hero-copy">
+        <span class="home-badge">Base histórica do RREO · SICONFI</span>
+        <h1>
+            Finanças municipais,
+            <span>organizadas para comparar.</span>
+        </h1>
+        <p>
+            Explore receitas e despesas de todos os municípios brasileiros
+            em uma matriz histórica simples, auditável e independente de
+            consultas online durante a navegação.
+        </p>
+
+        <div class="home-actions">
+            <a class="home-primary-action" href="{{ url_for('painel_rreo') }}">
+                Explorar receitas
+                <span aria-hidden="true">→</span>
+            </a>
+            <a class="home-secondary-action" href="{{ url_for('painel_municipio') }}">
+                Consultar município
+            </a>
+        </div>
+    </div>
+
+    <div class="matrix-preview" aria-label="Exemplo da matriz histórica">
+        <div class="matrix-preview-top">
+            <div>
+                <span class="matrix-label">Visão anual</span>
+                <strong>Receitas correntes</strong>
+            </div>
+            <span class="matrix-status">6º bimestre</span>
+        </div>
+
+        <div class="mini-table" aria-hidden="true">
+            <div class="mini-row mini-header">
+                <span>Municípios</span><span>2022</span><span>2023</span><span>2024</span>
+            </div>
+            <div class="mini-row">
+                <span>Araraquara · SP</span><span>842,1 mi</span><span>901,8 mi</span><span>963,4 mi</span>
+            </div>
+            <div class="mini-row">
+                <span>Recife · PE</span><span>5,8 bi</span><span>6,2 bi</span><span>6,9 bi</span>
+            </div>
+            <div class="mini-row">
+                <span>Goiânia · GO</span><span>6,1 bi</span><span>6,7 bi</span><span>7,4 bi</span>
+            </div>
+            <div class="mini-row">
+                <span>Curitiba · PR</span><span>10,2 bi</span><span>11,0 bi</span><span>11,8 bi</span>
+            </div>
+        </div>
+
+        <div class="matrix-preview-foot">
+            <span>Municípios nas linhas</span>
+            <span>Anos ou bimestres nas colunas</span>
+        </div>
+    </div>
+</section>
+
+<section class="home-stats" aria-label="Cobertura da base histórica">
+    <div><strong>5.570</strong><span>municípios</span></div>
+    <div><strong>2016–2026</strong><span>série histórica</span></div>
+    <div><strong>701.820</strong><span>arquivos preservados</span></div>
+    <div><strong>Perene</strong><span>atualização incremental</span></div>
+</section>
+
+<section class="home-explore">
+    <div class="home-explore-heading">
+        <span class="section-kicker">Escolha uma perspectiva</span>
+        <h2>O mesmo dado, diferentes formas de análise.</h2>
+        <p>
+            Cada módulo preserva as contas e colunas originais do demonstrativo.
+        </p>
+    </div>
+
+    <div class="home-module-grid">
+        <a class="explore-card explore-card-featured" href="{{ url_for('painel_rreo') }}">
+            <span class="explore-number">01</span>
+            <div>
+                <span class="explore-overline">RREO · Anexo 01</span>
+                <h3>Receitas<br>Orçamentárias</h3>
+                <p>Previsões, arrecadação, saldos e contas intraorçamentárias.</p>
+            </div>
+            <span class="explore-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="explore-card" href="{{ url_for('painel_despesas') }}">
+            <span class="explore-number">02</span>
+            <div>
+                <span class="explore-overline">RREO · Anexo 01</span>
+                <h3>Despesas<br>Orçamentárias</h3>
+                <p>Dotações, empenhos, liquidações, pagamentos e saldos.</p>
+            </div>
+            <span class="explore-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="explore-card" href="{{ url_for('painel_funcao') }}">
+            <span class="explore-number">03</span>
+            <div>
+                <span class="explore-overline">RREO · Anexo 02</span>
+                <h3>Despesas<br>por Função</h3>
+                <p>Funções e subfunções preservadas em sua estrutura original.</p>
+            </div>
+            <span class="explore-arrow" aria-hidden="true">↗</span>
+        </a>
+    </div>
+</section>
+
+<section class="home-foundation">
+    <span class="section-kicker">Infraestrutura histórica</span>
+    <h2>O painel mostra. A base preserva.</h2>
+    <p>
+        Arquivos originais imutáveis, processamento local e uma camada analítica
+        preparada para acompanhar as publicações futuras do SICONFI.
+    </p>
+</section>
+{% endblock %}

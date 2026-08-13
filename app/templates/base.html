@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Painel Finanças Municipais{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header class="topbar">
+        <div class="topbar-container">
+            <a class="logo" href="{{ url_for('index') }}">
+                Painel Finanças Municipais
+            </a>
+
+            <nav aria-label="Navegação principal">
+                <a class="{{ 'active' if pagina_ativa == 'inicio' else '' }}"
+                   href="{{ url_for('index') }}">Início</a>
+                <a class="{{ 'active' if pagina_ativa == 'receitas' else '' }}"
+                   href="{{ url_for('painel_rreo') }}">Receitas</a>
+                <a class="{{ 'active' if pagina_ativa == 'despesas' else '' }}"
+                   href="{{ url_for('painel_despesas') }}">Despesas</a>
+                <a class="{{ 'active' if pagina_ativa == 'funcao' else '' }}"
+                   href="{{ url_for('painel_funcao') }}">Função</a>
+                <a class="{{ 'active' if pagina_ativa == 'municipio' else '' }}"
+                   href="{{ url_for('painel_municipio') }}">Município</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

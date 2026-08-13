@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} | Finanças Municipais{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<section id="painel-bi" class="dashboard"
+    data-visao="{{ visao }}" data-escopo="{{ escopo_inicial }}"
+    data-ano-inicial="{{ ano_inicial }}" data-ano-final="{{ ano_final }}">
+    <div class="dashboard-intro">
+        <span class="section-kicker">RREO · Base histórica local</span>
+        <h1 id="titulo-painel">{{ titulo }}</h1>
+        <p id="descricao-visao">
+            {% if escopo_inicial == "municipio" %}
+            Consulte receitas, despesas e despesas por função do mesmo município.
+            {% else %}
+            Compare todos os municípios por conta, medida e período.
+            {% endif %}
+        </p>
+    </div>
+
+    {% if escopo_inicial == "municipio" %}
+    <div class="view-tabs" role="tablist" aria-label="Demonstrativo municipal">
+        <button type="button" class="view-tab active" data-view="receitas">Receitas</button>
+        <button type="button" class="view-tab" data-view="despesas">Despesas</button>
+        <button type="button" class="view-tab" data-view="funcao">Despesas por função</button>
+    </div>
+    {% endif %}
+
+    <form id="filtros-painel" class="filter-card">
+        <div class="filter-grid">
+            {% if escopo_inicial == "municipios" %}
+            <div id="campo-conta" class="field field-wide">
+                <label id="label-conta" for="conta">{{ "Função" if visao == "funcao" else "Conta" }}</label>
+                <select id="conta" name="conta"><option value="">Carregando contas...</option></select>
+            </div>
+            {% else %}
+            <div class="field field-uf">
+                <label for="uf">UF</label>
+                <select id="uf" name="uf"><option value="">Carregando UFs...</option></select>
+            </div>
+            <div id="campo-municipio" class="field field-wide">
+                <label for="municipio">Município</label>
+                <select id="municipio" name="municipio"><option value="">Selecione a UF</option></select>
+            </div>
+            {% endif %}
+
+            <div class="field field-wide">
+                <label for="coluna">Coluna (medida)</label>
+                <select id="coluna" name="coluna"><option value="">Carregando colunas...</option></select>
+            </div>
+            <div class="field field-type">
+                <label for="tipo">Tipo</label>
+                <select id="tipo" name="tipo">
+                    <option value="orcamentaria">Orçamentárias</option>
+                    <option value="intra">Intraorçamentárias</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="periodicidade">Período</label>
+                <select id="periodicidade" name="periodicidade">
+                    <option value="anual">Anual</option>
+                    <option value="bimestral">Bimestral</option>
+                </select>
+            </div>
+            <div id="campo-ano-inicial" class="field">
+                <label for="ano-inicial">Ano inicial</label>
+                <input id="ano-inicial" type="number" min="2016" max="2100" value="{{ ano_inicial }}">
+            </div>
+            <div id="campo-ano-final" class="field">
+                <label for="ano-final">Ano final</label>
+                <input id="ano-final" type="number" min="2016" max="2100" value="{{ ano_final }}">
+            </div>
+            <div id="campo-bimestre-inicial" class="field" hidden>
+                <label for="bimestre-inicial">Bim. inicial</label><select id="bimestre-inicial"></select>
+            </div>
+            <div id="campo-bimestre-final" class="field" hidden>
+                <label for="bimestre-final">Bim. final</label><select id="bimestre-final"></select>
+            </div>
+            <div class="field action-field">
+                <button id="consultar" class="primary-button" type="submit">Consultar</button>
+            </div>
+            <div class="field action-field download-field">
+                <button id="baixar" class="secondary-button" type="button" disabled>
+                    {{ "Baixar Excel completo" if escopo_inicial == "municipio" else "Baixar Excel" }}
+                </button>
+            </div>
+        </div>
+        <p class="hierarchy-note">A hierarquia exibida segue a estrutura do demonstrativo RREO; não representa uma equivalência automática com o PCASP.</p>
+    </form>
+</section>
+
+<section class="results-section" aria-live="polite">
+    <div id="mensagem-erro" class="alert error" hidden></div>
+    <div id="estado-carregando" class="loading-state" hidden>Consultando a base histórica local...</div>
+    <div id="resultado-area" hidden>
+        <div class="results-heading">
+            <div><span id="resumo-resultado" class="section-kicker"></span><h2 id="titulo-tabela">Série histórica</h2></div>
+            <span id="regra-periodo" class="period-rule"></span>
+        </div>
+        <div id="qualidade-resumo" class="quality-summary" hidden></div>
+        <div class="table-container"><table id="tabela-bi"><thead id="cabecalho-tabela"></thead><tbody id="corpo-tabela"></tbody></table></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/painel.js') }}"></script>{% endblock %}

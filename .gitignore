@@ -1,0 +1,41 @@
+# Painel RREO — arquivos locais e dados reconstruíveis
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Configuração e segredos locais
+.env
+.env.*
+!.env.example
+
+# Bases, cargas e artefatos de dados (nunca versionar no GitHub)
+data/raw/
+data/processed/
+data/database/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.json.gz
+*.dump
+*.tar
+*.tar.gz
+
+# Execução local
+app/cache/
+*.log
+*.pid
+*.tmp
+*.xlsx
+
+# IDE e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
